@@ -43,6 +43,7 @@ const EXERCISE_REGIONS={
   'fondos-silla':     {p:['triceps'],s:['chest','deltF']},
   'remo-mesa':        {p:['lats','upperback'],s:['biceps','deltB']},
   'remo-toalla':      {p:['lats','upperback'],s:['biceps','deltB','forearms']},
+  'remo-mancuerna':   {p:['lats','upperback'],s:['biceps','deltB','forearms']},
   'ytw':              {p:['upperback','deltB'],s:['traps']},
   'sentadilla-libre': {p:['quads','glutes'],s:['hamstrings']},
   'zancada-atras':    {p:['quads','glutes'],s:['hamstrings','calves']},

@@ -46,6 +46,8 @@ const DEFAULT_LIBRARY=[
    variants:['Rodillas dobladas','Piernas estiradas','Pausa de 2 s arriba','Pies elevados']},
   {id:'remo-toalla',name:'Remo con toalla en puerta',muscle:'Espalda',isCardio:false,mode:'bodyweight',
    variants:['Cuerpo bastante vertical','Más inclinado','Pausa de 2 s arriba','Con un brazo']},
+  // Con la única mancuerna de casa: va en los dos días de torso para no cambiar los discos
+  {id:'remo-mancuerna',name:'Remo con mancuerna a una mano',muscle:'Espalda',isCardio:false},
   {id:'ytw',name:'Y-T-W tumbado',muscle:'Hombros',isCardio:false,mode:'bodyweight',
    variants:['Y-T-W','Con pausa de 3 s','Con botellas de agua','Añadiendo una I']},
   {id:'sentadilla-libre',name:'Sentadilla sin peso',muscle:'Piernas',isCardio:false,mode:'bodyweight',
