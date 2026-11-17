@@ -2,6 +2,7 @@
 import {MODES,MODE_LABELS,MUSCLES,MUSCLE_COLORS,exMode,parseVariants} from '../core/library.js';
 import {fmtTarget} from '../core/routines.js';
 import {emptySet,estimateCardioCals,estimateStrengthCals} from '../core/sessions.js';
+import {guideFor} from '../core/guide.js';
 
 const {useState,useEffect,useRef,useMemo}=React;
 const h=React.createElement;
@@ -60,6 +61,42 @@ function NewExerciseModal({initialName,onSave,onClose}){
   );
 }
 
+// ---- Explicación del ejercicio ----
+// Hoja con cómo se hace, fallos típicos y la escalera de variantes (o de progresión si no tiene).
+// current: la variante que se está usando en la sesión, para resaltarla.
+function ExerciseGuideModal({name,libraryId,variants=[],current,onClose}){
+  const g=guideFor(libraryId);
+  useEffect(()=>{
+    const onKey=e=>{if(e.key==='Escape')onClose();};
+    document.addEventListener('keydown',onKey);
+    return()=>document.removeEventListener('keydown',onKey);
+  },[onClose]);
+  if(!g)return null;
+  const ladder=variants.length?variants:(g.progression||[]);
+  const section=(title,list,Tag)=>h('div',{className:'guide-sec'},
+    h('div',{className:'guide-label'},title),
+    h(Tag,null,list.map((x,i)=>h('li',{key:i,className:x===current?'cur':undefined},x))));
+  return h('div',{className:'overlay',onClick:e=>{if(e.target===e.currentTarget)onClose();}},
+    h('div',{className:'modal guide-modal',role:'dialog','aria-modal':'true','aria-label':name},
+      h('div',{className:'modal-handle'}),
+      h('div',{className:'guide-head'},
+        h('div',{className:'modaltitle'},name),
+        h('button',{className:'guide-close',onClick:onClose,'aria-label':'Cerrar'},'✕')
+      ),
+      h('div',{className:'guide-muscles'},g.muscles),
+      section('Cómo se hace',g.steps,'ol'),
+      section('Fallos típicos',g.faults,'ul'),
+      g.safety&&h('div',{className:'guide-safety'},g.safety),
+      g.perSide&&h('div',{className:'guide-note'},'Se cuenta por lado: apunta las repeticiones (o segundos) de un lado; si un lado hace menos, apunta ese.'),
+      ladder.length>0&&section(variants.length?'Variantes, de fácil a difícil':'Cómo progresar',ladder,'ol')
+    )
+  );
+}
+
+function GuideButton({name,onClick}){
+  return h('button',{className:'guide-btn',onClick,'aria-label':'Cómo se hace: '+name,title:'Cómo se hace'},'i');
+}
+
 // ---- Exercise Block ----
 const COL_LABEL={fontSize:10,color:'var(--t2)',textTransform:'uppercase',fontWeight:600,textAlign:'center'};
 
@@ -71,6 +108,8 @@ const PREV_LABEL={textAlign:'center',fontSize:10,color:'var(--t2)',fontStyle:'it
 function ExerciseBlock({ex,onChange,onRemove,bw,variants=[],prevEx=null,onSetDone,hint=null}){
   const mode=exMode(ex);
   const isCardio=mode==='cardio';
+  const [showGuide,setShowGuide]=useState(false);
+  const hasGuide=!!guideFor(ex.libraryId);
   const prevSets=prevEx?.sets||[];
   const estCal=bw>0?(isCardio?estimateCardioCals(ex,bw):estimateStrengthCals(ex,bw)):null;
   function updSet(i,f,v){const ns=[...ex.sets];ns[i]={...ns[i],[f]:v};onChange({...ex,sets:ns});}
@@ -170,9 +209,12 @@ function ExerciseBlock({ex,onChange,onRemove,bw,variants=[],prevEx=null,onSetDon
   }
 
   return h('div',{className:'exblock'},
+    showGuide&&h(ExerciseGuideModal,{name:ex.name,libraryId:ex.libraryId,variants,current:ex.variant,onClose:()=>setShowGuide(false)}),
     h('div',{className:'exblock-header'},
       h('div',null,
-        h('div',null,h('span',{className:'exblock-name'},ex.name),' ',h('span',{className:`tag ${MUSCLE_COLORS[ex.muscle]||'tb'}`},ex.muscle)),
+        h('div',null,h('span',{className:'exblock-name'},ex.name),' ',
+          hasGuide&&h(GuideButton,{name:ex.name,onClick:()=>setShowGuide(true)}),hasGuide&&' ',
+          h('span',{className:`tag ${MUSCLE_COLORS[ex.muscle]||'tb'}`},ex.muscle)),
         estCal!==null&&h('div',{style:{fontSize:11,color:'#BA7517',marginTop:3,fontWeight:500}},'≈ '+estCal+' kcal')
       ),
       h('button',{className:'btnd',onClick:onRemove},'Eliminar')
@@ -198,4 +240,4 @@ function ExerciseBlock({ex,onChange,onRemove,bw,variants=[],prevEx=null,onSetDon
   );
 }
 
-export {MODE_HELP,ModeAndVariantsFields,NewExerciseModal,COL_LABEL,PREV_LABEL,ExerciseBlock};
+export {MODE_HELP,ModeAndVariantsFields,NewExerciseModal,ExerciseGuideModal,GuideButton,COL_LABEL,PREV_LABEL,ExerciseBlock};

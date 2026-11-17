@@ -1,7 +1,7 @@
 // IronLog service worker — permite abrir la app sin conexión.
 // Sube la versión de CACHE cuando cambie la lista de ASSETS. Al crear, renombrar o borrar un archivo
 // de js/ o css/, actualiza también esta lista: si falta uno, la app no arranca sin conexión.
-const CACHE='ironlog-v2';
+const CACHE='ironlog-v3';
 const ASSETS=[
   './',
   './index.html',
@@ -14,6 +14,7 @@ const ASSETS=[
   './js/core/backup.js',
   './js/core/body.js',
   './js/core/dates.js',
+  './js/core/guide.js',
   './js/core/library.js',
   './js/core/progression.js',
   './js/core/routines.js',

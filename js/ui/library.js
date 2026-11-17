@@ -2,7 +2,8 @@
 import {MODE_LABELS,MUSCLES,MUSCLE_COLORS,exMode,parseVariants} from '../core/library.js';
 import {validTarget} from '../core/routines.js';
 import {ExercisePicker} from './common.js';
-import {ModeAndVariantsFields,NewExerciseModal} from './exercise.js';
+import {ModeAndVariantsFields,NewExerciseModal,ExerciseGuideModal,GuideButton} from './exercise.js';
+import {guideFor} from '../core/guide.js';
 
 const {useState,useEffect,useRef,useMemo}=React;
 const h=React.createElement;
@@ -118,6 +119,7 @@ function LibraryTab({library,sessions,routines,onAdd,onRemove,onEdit,onAddRoutin
   const [filter,setFilter]=useState('Todos');
   const [showModal,setShowModal]=useState(false);
   const [editingEx,setEditingEx]=useState(null); // {id, name, muscle, isCardio, mode, variantsText}
+  const [guideEx,setGuideEx]=useState(null);
   const usageMap=useMemo(()=>{const m={};sessions.forEach(s=>s.exercises.forEach(e=>{if(e.libraryId)m[e.libraryId]=(m[e.libraryId]||0)+1;}));return m;},[sessions]);
   const filtered=filter==='Todos'?library:library.filter(e=>e.muscle===filter);
   // Un ejercicio con sesiones no puede cambiar de tipo de registro (fuerza/cardio, peso/peso corporal/tiempo):
@@ -150,6 +152,7 @@ function LibraryTab({library,sessions,routines,onAdd,onRemove,onEdit,onAddRoutin
   }
 
   return h('div',{className:'content'},
+    guideEx&&h(ExerciseGuideModal,{name:guideEx.name,libraryId:guideEx.id,variants:guideEx.variants||[],onClose:()=>setGuideEx(null)}),
     showModal&&h(NewExerciseModal,{initialName:'',onSave:ex=>{onAdd(ex);setShowModal(false);},onClose:()=>setShowModal(false)}),
 
     // Edit modal
@@ -204,7 +207,8 @@ function LibraryTab({library,sessions,routines,onAdd,onRemove,onEdit,onAddRoutin
               ? h('div',{className:'empty'},h('div',{className:'empty-icon'},'🔍'),h('div',null,'Sin ejercicios en este grupo'))
               : filtered.map(ex=>h('div',{key:ex.id,className:'lib-ex-row'},
                   h('div',{style:{flex:1,minWidth:0}},
-                    h('div',{className:'lib-ex-name'},ex.name),
+                    h('div',{className:'lib-ex-name'},ex.name,
+                      guideFor(ex.id)&&h(React.Fragment,null,' ',h(GuideButton,{name:ex.name,onClick:()=>setGuideEx(ex)}))),
                     h('div',{style:{display:'flex',gap:6,marginTop:4,alignItems:'center',flexWrap:'wrap'}},
                       h('span',{className:`tag ${MUSCLE_COLORS[ex.muscle]||'tb'}`},ex.muscle),
                       !ex.isCardio&&ex.mode&&ex.mode!=='weight'&&h('span',{className:'sbadge',style:{padding:'2px 7px'}},MODE_LABELS[ex.mode]),
