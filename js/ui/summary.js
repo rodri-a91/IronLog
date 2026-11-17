@@ -131,7 +131,6 @@ function SessionCompleteModal({session,newAchievements=[],records=[],nextHints=[
   return h('div',{className:'sc-overlay',onClick:e=>{if(e.target===e.currentTarget)onClose()}},
     h('div',{className:'sc-sheet'},
       h('div',{className:'sc-header'},
-        h('span',{className:'sc-emoji'},'💪'),
         h('div',{className:'sc-title'},greeting),
         h('div',{className:'sc-subtitle'},new Date(session.date).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})+' · '+timeStr)
       ),
