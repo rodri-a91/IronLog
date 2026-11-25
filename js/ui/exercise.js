@@ -1,7 +1,7 @@
 // Formularios de ejercicio (modo y variantes) y bloque de series de la sesión.
 import {MODES,MODE_LABELS,MUSCLES,MUSCLE_COLORS,exMode,parseVariants} from '../core/library.js';
 import {fmtTarget} from '../core/routines.js';
-import {emptySet,estimateCardioCals,estimateStrengthCals} from '../core/sessions.js';
+import {emptySet,estimateCardioCals,estimateStrengthCals,toggleSetDone} from '../core/sessions.js';
 import {guideFor} from '../core/guide.js';
 
 const {useState,useEffect,useRef,useMemo}=React;
@@ -130,9 +130,9 @@ function ExerciseBlock({ex,onChange,onRemove,bw,variants=[],prevEx=null,onSetDon
   const ck=withCheck?' chk':'';
   const blank=()=>withCheck&&h('div',null);
   function toggleDone(i){
-    const done=!ex.sets[i].done;
-    updSet(i,'done',done);
-    if(done)onSetDone();
+    const s=toggleSetDone(ex.sets[i]);
+    onChange({...ex,sets:ex.sets.map((x,j)=>j===i?s:x)});
+    if(s.done)onSetDone();
   }
   const doneBtn=i=>withCheck&&h('button',{className:'done-btn'+(ex.sets[i].done?' on':''),onClick:()=>toggleDone(i),
     'aria-label':ex.sets[i].done?'Desmarcar serie':'Serie hecha: empezar descanso','aria-pressed':!!ex.sets[i].done},'✓');

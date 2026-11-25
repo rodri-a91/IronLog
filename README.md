@@ -52,7 +52,7 @@ Todo se guarda en el `localStorage` del navegador, en estas claves:
 
 | Clave | Contenido |
 |---|---|
-| `il_sessions` | Sesiones guardadas (la más reciente primero) |
+| `il_sessions` | Sesiones guardadas (la más reciente primero). Las series marcadas con ✓ llevan su hora en `doneAt` (ms); aún no se muestra en la app |
 | `il_library` | Biblioteca de ejercicios |
 | `il_profile` | Nombre (el sexo y la fecha de nacimiento de versiones anteriores se descartan al cargar) |
 | `il_weightlog` | Registro de peso corporal |

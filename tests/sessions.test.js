@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { setHasData, newSessionExercise, cleanExercises, sessionTotals, bodyweightReps } from '../js/core/sessions.js';
+import { setHasData, newSessionExercise, toggleSetDone, cleanExercises, sessionTotals, bodyweightReps } from '../js/core/sessions.js';
 import { DEFAULT_BY_ID } from '../js/core/library.js';
 import { bw, timed, weight, target } from './helpers.js';
 
@@ -51,6 +51,22 @@ test('cleanExercises quita series vacías, ejercicios vacíos y la marca de seri
   const [clean, ...rest] = cleanExercises([e, bw('fondos-silla', [''])]);
   assert.equal(rest.length, 0);
   assert.equal(clean.sets.length, 1);
+  assert.equal('done' in clean.sets[0], false);
+});
+
+test('toggleSetDone guarda la hora al marcar, la borra al desmarcar y no modifica la original', () => {
+  const s = { id: 1, reps: '10', weight: '20' };
+  const on = toggleSetDone(s, 5000);
+  assert.deepEqual(on, { ...s, done: true, doneAt: 5000 });
+  assert.deepEqual(toggleSetDone(on, 6000), s);
+  assert.equal('doneAt' in s, false);
+});
+
+test('cleanExercises conserva la hora de la serie (doneAt)', () => {
+  const e = bw('flexiones', [12]);
+  e.sets[0] = toggleSetDone(e.sets[0], 5000);
+  const [clean] = cleanExercises([e]);
+  assert.equal(clean.sets[0].doneAt, 5000);
   assert.equal('done' in clean.sets[0], false);
 });
 

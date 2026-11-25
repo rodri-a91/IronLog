@@ -82,9 +82,15 @@ function bodyweightReps(exercises){
   return exercises.filter(e=>exMode(e)==='bodyweight').reduce((t,e)=>t+e.sets.reduce((a,s)=>a+(parseInt(s.reps)||0),0),0);
 }
 
+// Marca o desmarca una serie como hecha. doneAt: hora del ✓ (ms); al desmarcar se borra
+function toggleSetDone(s,now=Date.now()){
+  const {done,doneAt,...rest}=s;
+  return done?rest:{...rest,done:true,doneAt:now};
+}
+
 // Quita series vacías y ejercicios que se quedan sin series
 function cleanExercises(exercises){
-  // La marca de serie hecha (done) solo sirve durante la sesión: no se guarda
+  // La marca de serie hecha (done) solo sirve durante la sesión: no se guarda. La hora (doneAt) sí
   return exercises.map(e=>({...e,sets:e.sets.filter(s=>setHasData(e,s)).map(({done,...s})=>s)})).filter(e=>e.sets.length>0);
 }
 
@@ -110,4 +116,4 @@ function weightAt(weightLog,date){
   return w;
 }
 
-export {estimateStrengthCals,CARDIO_MET,cardioSetMET,estimateCardioCals,calcSessionCals,setHasData,emptySet,newSessionExercise,exerciseHasData,bodyweightReps,cleanExercises,sumSets,sessionTotals,weightAt};
+export {estimateStrengthCals,CARDIO_MET,cardioSetMET,estimateCardioCals,calcSessionCals,setHasData,emptySet,newSessionExercise,exerciseHasData,bodyweightReps,toggleSetDone,cleanExercises,sumSets,sessionTotals,weightAt};
