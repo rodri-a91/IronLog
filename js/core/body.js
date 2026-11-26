@@ -45,6 +45,7 @@ const EXERCISE_REGIONS={
   'remo-toalla':      {p:['lats','upperback'],s:['biceps','deltB','forearms']},
   'remo-mancuerna':   {p:['lats','upperback'],s:['biceps','deltB','forearms']},
   'ytw':              {p:['upperback','deltB'],s:['traps']},
+  'face-pull-toalla': {p:['upperback','deltB'],s:['traps','biceps']},
   'sentadilla-libre': {p:['quads','glutes'],s:['hamstrings']},
   'zancada-atras':    {p:['quads','glutes'],s:['hamstrings','calves']},
   'bulgara':          {p:['quads','glutes'],s:['hamstrings']},

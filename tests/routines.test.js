@@ -42,18 +42,19 @@ test('sanitizeRoutines descarta rutinas mal formadas y objetivos no válidos', (
   assert.deepEqual(Object.keys(list[0].targets), ['b']);
 });
 
-test('sanitizeRoutines cambia los remos retirados por el de mancuerna en las rutinas por defecto', () => {
+test('sanitizeRoutines cambia los ejercicios retirados por su sustituto en las rutinas por defecto', () => {
   const [a, b, mine] = sanitizeRoutines([
     { id: 'r-torso-a', name: 'Torso A', items: ['flexiones', 'remo-mesa'],
       targets: { flexiones: target(4, 8, 15), 'remo-mesa': target(3, 6, 12) } },
-    { id: 'r-torso-b', name: 'Torso B', items: ['remo-toalla', 'ytw'] },
-    { id: 'r-mia', name: 'Mía', items: ['remo-mesa'] },
+    { id: 'r-torso-b', name: 'Torso B', items: ['remo-toalla', 'ytw'],
+      targets: { 'remo-toalla': target(3, 6, 12), ytw: target(3, 6, 10) } },
+    { id: 'r-mia', name: 'Mía', items: ['remo-mesa', 'ytw'] },
   ]);
   assert.deepEqual(a.items, ['flexiones', 'remo-mancuerna']);
   assert.deepEqual(a.targets, { flexiones: target(4, 8, 15), 'remo-mancuerna': target(4, 8, 12) });
-  assert.deepEqual(b.items, ['remo-mancuerna', 'ytw']);
-  assert.deepEqual(b.targets['remo-mancuerna'], target(4, 8, 12));
-  assert.deepEqual(mine.items, ['remo-mesa'], 'las rutinas propias no se tocan');
+  assert.deepEqual(b.items, ['remo-mancuerna', 'face-pull-toalla']);
+  assert.deepEqual(b.targets, { 'remo-mancuerna': target(4, 8, 12), 'face-pull-toalla': target(3, 10, 15) });
+  assert.deepEqual(mine.items, ['remo-mesa', 'ytw'], 'las rutinas propias no se tocan');
 });
 
 const routines = [{ id: 'A', name: 'A', items: [] }, { id: 'B', name: 'B', items: [] }, { id: 'C', name: 'C', items: [] }];

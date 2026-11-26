@@ -50,6 +50,8 @@ const DEFAULT_LIBRARY=[
   {id:'remo-mancuerna',name:'Remo con mancuerna a una mano',muscle:'Espalda',isCardio:false},
   {id:'ytw',name:'Y-T-W tumbado',muscle:'Hombros',isCardio:false,mode:'bodyweight',
    variants:['Y-T-W','Con pausa de 3 s','Con botellas de agua','Añadiendo una I']},
+  {id:'face-pull-toalla',name:'Face pull con toalla en puerta',muscle:'Hombros',isCardio:false,mode:'bodyweight',
+   variants:['Cuerpo bastante vertical','Más inclinado','Pausa de 2 s atrás','Pies más adelantados']},
   {id:'sentadilla-libre',name:'Sentadilla sin peso',muscle:'Piernas',isCardio:false,mode:'bodyweight',
    variants:['A una silla','Bajada de 3 s','Pausa de 3 s abajo','Sentadilla y media']},
   {id:'zancada-atras',name:'Zancada hacia atrás',muscle:'Piernas',isCardio:false,mode:'bodyweight',

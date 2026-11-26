@@ -131,6 +131,17 @@ const GUIDE={
     ],
     faults:['Levantar el pecho tirando de la zona lumbar.','Encoger los hombros hacia las orejas.'],
   },
+  'face-pull-toalla':{
+    muscles:'Parte alta de la espalda, trapecio medio y parte trasera del hombro',
+    steps:[
+      'Pasa una toalla por el pomo de una puerta (o átala) y cierra la puerta tirando hacia ti para que no se abra.',
+      'Coge un extremo con cada mano, con las palmas hacia abajo, y échate hacia atrás con los brazos estirados a la altura de la cara.',
+      'Tira de la toalla hacia la frente separando las manos y abriendo los codos hacia fuera, a la altura de los hombros.',
+      'Junta los omóplatos 1 segundo y vuelve despacio hasta estirar los brazos.',
+      'Cuanto más adelantes los pies, más inclinado y más duro.',
+    ],
+    faults:['Bajar los codos hacia las costillas (se vuelve un remo normal).','Encoger los hombros hacia las orejas.','Dejar caer la cadera: el cuerpo va recto como en una plancha.'],
+  },
   'hollow':{
     muscles:'Abdomen, sobre todo la parte baja',
     steps:[
