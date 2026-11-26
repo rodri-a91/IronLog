@@ -47,7 +47,7 @@ const GUIDE={
     ],
     faults:['Girar el tronco para subir el peso.','Llevar la mancuerna hacia el pecho tirando con el bíceps, en vez de llevar el codo a la cadera.','Encoger el hombro hacia la oreja.','Redondear la espalda.'],
     safety:'Antes de empezar, comprueba que los discos y los cierres de la mancuerna están bien apretados.',
-    progression:['Peso con el que haces 8 reps limpias','Mismo peso, hasta 12 reps','Pausa de 2 s arriba','Bajada de 3 s','Sube de peso y vuelve a 8 reps'],
+    progression:['Empieza con un peso con el que hagas 8 repeticiones limpias.','Mantén ese peso y ve sumando repeticiones hasta llegar a 12.','Cuando hagas todas las series a 12 dos sesiones seguidas con el mismo peso, sube el peso y vuelve a 8.'],
   },
   'plancha':{
     muscles:'Abdomen y musculatura profunda del tronco',
