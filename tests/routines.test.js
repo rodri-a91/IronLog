@@ -52,8 +52,8 @@ test('sanitizeRoutines cambia los ejercicios retirados por su sustituto en las r
   ]);
   assert.deepEqual(a.items, ['flexiones', 'remo-mancuerna']);
   assert.deepEqual(a.targets, { flexiones: target(4, 8, 15), 'remo-mancuerna': target(4, 8, 12) });
-  assert.deepEqual(b.items, ['remo-mancuerna', 'face-pull-toalla']);
-  assert.deepEqual(b.targets, { 'remo-mancuerna': target(4, 8, 12), 'face-pull-toalla': target(3, 10, 15) });
+  assert.deepEqual(b.items, ['remo-mancuerna', 'remo-codo-abierto']);
+  assert.deepEqual(b.targets, { 'remo-mancuerna': target(4, 8, 12), 'remo-codo-abierto': target(3, 10, 15) });
   assert.deepEqual(mine.items, ['remo-mesa', 'ytw'], 'las rutinas propias no se tocan');
 });
 
@@ -77,4 +77,13 @@ test('nextRoutine ignora sesiones sin rutina o de rutinas borradas', () => {
   ];
   assert.equal(nextRoutine(s, routines).id, 'C');
   assert.equal(nextRoutine([session(at(2026, 11, 5), [])], routines), null);
+});
+
+test('sanitizeRoutines cambia el face pull de un Torso B ya guardado por el remo con codo abierto', () => {
+  const [b] = sanitizeRoutines([
+    { id: 'r-torso-b', name: 'Torso B', items: ['remo-mancuerna', 'face-pull-toalla', 'hollow'],
+      targets: { 'remo-mancuerna': target(4, 8, 12), 'face-pull-toalla': target(3, 10, 15) } },
+  ]);
+  assert.deepEqual(b.items, ['remo-mancuerna', 'remo-codo-abierto', 'hollow']);
+  assert.deepEqual(b.targets, { 'remo-mancuerna': target(4, 8, 12), 'remo-codo-abierto': target(3, 10, 15) });
 });

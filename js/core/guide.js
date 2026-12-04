@@ -142,6 +142,19 @@ const GUIDE={
     ],
     faults:['Bajar los codos hacia las costillas (se vuelve un remo normal).','Encoger los hombros hacia las orejas.','Dejar caer la cadera: el cuerpo va recto como en una plancha.'],
   },
+  'remo-codo-abierto':{
+    muscles:'Parte alta de la espalda, trapecio medio y parte trasera del hombro',
+    perSide:true,
+    steps:[
+      'Misma postura que el remo con mancuerna: rodilla y mano del mismo lado en la silla o el sofá, espalda recta y casi paralela al suelo.',
+      'Deja colgar la mancuerna bajo el hombro con la palma mirando hacia tus pies (no hacia el cuerpo).',
+      'Tira abriendo el codo hacia fuera, separado del cuerpo, hasta que el brazo quede en línea con el hombro. La mancuerna sube hacia el pecho, no hacia la cadera.',
+      'Junta el omóplato hacia la columna 1 segundo arriba y baja en 2-3 segundos. Todas las repeticiones de un lado y cambia: los dos brazos son una serie.',
+    ],
+    faults:['Pegar el codo al cuerpo (se vuelve el remo normal).','Subir el codo por encima de la línea del hombro.','Girar el tronco o dar tirón para subir el peso.','Encoger el hombro hacia la oreja.'],
+    safety:'Antes de empezar, comprueba que los discos y los cierres de la mancuerna están bien apretados.',
+    progression:['Usa el mismo peso que en el remo con mancuerna para no cambiar discos.','Si con ese peso no llegas a 10 limpias, haz menos repeticiones con pausa arriba y ve sumando.','Cuando hagas todas las series a 15 dos sesiones seguidas, haz la bajada en 4 segundos.'],
+  },
   'hollow':{
     muscles:'Abdomen, sobre todo la parte baja',
     steps:[
