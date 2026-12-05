@@ -87,3 +87,12 @@ test('sanitizeRoutines cambia el face pull de un Torso B ya guardado por el remo
   assert.deepEqual(b.items, ['remo-mancuerna', 'remo-codo-abierto', 'hollow']);
   assert.deepEqual(b.targets, { 'remo-mancuerna': target(4, 8, 12), 'remo-codo-abierto': target(3, 10, 15) });
 });
+
+test('sanitizeRoutines cambia el hip thrust de una Pierna B ya guardada por el puente con mancuerna', () => {
+  const [b] = sanitizeRoutines([
+    { id: 'r-pierna-b', name: 'Pierna B', items: ['bulgara', 'hip-thrust-sofa', 'wall-sit'],
+      targets: { bulgara: target(3, 8, 12), 'hip-thrust-sofa': target(3, 12, 20) } },
+  ]);
+  assert.deepEqual(b.items, ['bulgara', 'puente-mancuerna', 'wall-sit']);
+  assert.deepEqual(b.targets, { bulgara: target(3, 8, 12), 'puente-mancuerna': target(3, 10, 15) });
+});

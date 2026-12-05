@@ -196,6 +196,18 @@ const GUIDE={
     ],
     faults:['Arquear la lumbar arriba en vez de apretar el glúteo.','Pies muy lejos (trabajan más los isquios) o muy cerca (más cuádriceps).'],
   },
+  'puente-mancuerna':{
+    muscles:'Glúteos e isquiotibiales (parte trasera del muslo)',
+    steps:[
+      'Túmbate boca arriba con las rodillas dobladas, los pies a la anchura de la cadera y cerca del culo.',
+      'Coloca la mancuerna en horizontal sobre el hueso de la cadera (no sobre la tripa) y sujétala con las dos manos. Una toalla doblada debajo evita que se clave.',
+      'Empuja con los talones y sube la cadera hasta que rodillas, cadera y hombros queden en línea.',
+      'Aprieta el glúteo 1-2 segundos arriba y baja en 2-3 segundos hasta rozar el suelo.',
+    ],
+    faults:['Arquear la zona lumbar en vez de apretar el glúteo.','Dejar que la mancuerna ruede hacia la tripa.','Empujar con las puntas de los pies: el peso va en los talones.'],
+    safety:'Antes de empezar, comprueba que los discos y los cierres de la mancuerna están bien apretados.',
+    progression:['Empieza con más peso que en el remo: el glúteo aguanta bastante.','Cuando hagas todas las series a 15 dos sesiones seguidas, sube el peso.','Con la mancuerna al máximo, añade una pausa de 3 s arriba o hazlo a una pierna.'],
+  },
   'wall-sit':{
     muscles:'Cuádriceps',
     steps:[

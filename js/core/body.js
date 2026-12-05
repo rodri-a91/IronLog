@@ -54,6 +54,7 @@ const EXERCISE_REGIONS={
   'gemelos':          {p:['calves'],s:[]},
   'puente-gluteo':    {p:['glutes'],s:['hamstrings']},
   'hip-thrust-sofa':  {p:['glutes'],s:['hamstrings']},
+  'puente-mancuerna': {p:['glutes'],s:['hamstrings']},
   'dead-bug':         {p:['abs'],s:['obliques']},
   'hollow':           {p:['abs'],s:['obliques']},
   'plancha-lateral':  {p:['obliques'],s:['abs','glutes']},

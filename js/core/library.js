@@ -67,6 +67,9 @@ const DEFAULT_LIBRARY=[
    variants:['Dos piernas','Una pierna','Una pierna con pausa de 3 s','Una pierna con la espalda en el sofá']},
   {id:'hip-thrust-sofa',name:'Hip thrust en sofá',muscle:'Glúteos',isCardio:false,mode:'bodyweight',
    variants:['Dos piernas','Pausa de 3 s arriba','Una pierna','Una pierna con pausa']},
+  // Sustituye al hip thrust en Pierna B (no cabe con la mesa delante del sofá); único ejercicio con
+  // mancuerna del día, así que lleva su propio peso
+  {id:'puente-mancuerna',name:'Puente de glúteo con mancuerna',muscle:'Glúteos',isCardio:false},
   {id:'dead-bug',name:'Dead bug',muscle:'Core',isCardio:false,mode:'bodyweight',
    variants:['Solo piernas','Brazo y pierna contrarios','Pausa de 3 s estirado','Piernas casi rectas']},
   {id:'hollow',name:'Hollow hold',muscle:'Core',isCardio:false,mode:'time',
