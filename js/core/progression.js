@@ -6,12 +6,16 @@ import {setHasData} from './sessions.js';
 // Campo que mide el objetivo: segundos en los de tiempo, repeticiones en el resto
 const targetField=e=>exMode(e)==='time'?'secs':'reps';
 
-// Todas las series del objetivo hechas y todas en el tope del rango
+// Todas las series del objetivo hechas y casi todas en el tope del rango: con 3 series o más se
+// perdona una por debajo del tope, siempre que siga dentro del rango (p. ej. 15/15/15/11 en 4 × 8-12)
 function toppedTarget(e){
   if(!e.target)return false;
   const f=targetField(e);
-  const done=e.sets.filter(s=>setHasData(e,s));
-  return done.length>=e.target.sets&&done.every(s=>(parseFloat(s[f])||0)>=e.target.max);
+  const vals=e.sets.filter(s=>setHasData(e,s)).map(s=>parseFloat(s[f])||0);
+  if(vals.length<e.target.sets)return false;
+  const below=vals.filter(v=>v<e.target.max);
+  if(below.length===0)return true;
+  return e.target.sets>=3&&below.length===1&&below[0]>=e.target.min;
 }
 
 // Consejo de progresión según las dos últimas veces que se hizo el ejercicio con objetivo

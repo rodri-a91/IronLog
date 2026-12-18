@@ -12,9 +12,24 @@ const hist = (...exs) => exs.map((e, i) => session(at(2026, 11, 20 - i), [e]));
 
 test('toppedTarget: todas las series del objetivo en el tope', () => {
   assert.ok(toppedTarget(flex([15, 15, 15, 15])));
-  assert.equal(toppedTarget(flex([15, 15, 15, 14])), false);
   assert.equal(toppedTarget(flex([15, 15, 15])), false, 'faltan series');
   assert.equal(toppedTarget(bw('flexiones', [15, 15, 15, 15])), false, 'sin objetivo');
+});
+
+test('toppedTarget: con 3 series o más se perdona una por debajo del tope si sigue en el rango', () => {
+  assert.ok(toppedTarget(flex([15, 15, 15, 11])));
+  assert.ok(toppedTarget(flex([16, 15, 8, 15])), 'la que falla puede ir en cualquier posición');
+  assert.equal(toppedTarget(flex([15, 15, 15, 7])), false, 'por debajo del mínimo');
+  assert.equal(toppedTarget(flex([15, 15, 14, 14])), false, 'dos por debajo del tope');
+  assert.ok(toppedTarget(flex([15, 15, 10], 'Normales', target(3, 8, 15))));
+  assert.equal(toppedTarget(flex([15, 14], 'Normales', target(2, 8, 15))), false, 'con 2 series, todas');
+});
+
+test('progressionHint: el remo con 15/13/15/13 y luego 15/15/15/11 con 10 kg pide subir el peso', () => {
+  const remo = reps => weight('remo-mancuerna', reps.map(r => [10, r]), { target: target(4, 8, 12) });
+  const h = progressionHint('remo-mancuerna', hist(remo([15, 15, 15, 11]), remo([15, 13, 15, 13])), libById);
+  assert.equal(h.kind, 'up');
+  assert.match(h.text, /sube el peso/);
 });
 
 test('progressionHint: dos veces en el tope con la misma variante, toca subir a la siguiente', () => {
